@@ -1,0 +1,10 @@
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.csproj.AssemblyReference.cache
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/rpswa.dswa.cache.json
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.AssemblyInfoInputs.cache
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.AssemblyInfo.cs
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.csproj.CoreCompileInputs.cache
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.MvcApplicationPartsAssemblyInfo.cache
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.RazorAssemblyInfo.cache
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.RazorAssemblyInfo.cs
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.sourcelink.json

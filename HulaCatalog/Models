@@ -1,0 +1,17 @@
+namespace YourAppNamespace.Models
+{
+    public class Hula
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = "";
+
+        public string? AlternateTitle { get; set; }
+        public string? Composer { get; set; }
+        public string? Style { get; set; }          // Kahiko / ʻAuana
+        public string? Description { get; set; }
+
+        public string? ImageFileName { get; set; }  // e.g. "hula1.jpg" in wwwroot/images
+        public string? AudioUrl { get; set; }       // optional
+    }
+}
+``

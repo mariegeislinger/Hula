@@ -1,0 +1,24 @@
+using Microsoft.EntityFrameworkCore;
+using YourAppNamespace.Models;
+
+namespace YourAppNamespace.Data
+{
+    public class HulaContext : DbContext
+    {
+        public HulaContext(DbContextOptions<HulaContext> options) : base(options) { }
+
+        public DbSet<Hula> Hulas { get; set; } = default!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // ✅ Option A (recommended if your DB table is actually called "Hulas"):
+            modelBuilder.Entity<Hula>().ToTable("Hulas");
+
+            // ✅ Option B (use this instead if your existing table is called "Meles"):
+            // modelBuilder.Entity<Hula>().ToTable("Meles");
+
+            // ✅ Option C (use this if your existing table is called "Songs" or something else):
+            // modelBuilder.Entity<Hula>().ToTable("Songs");
+        }
+    }
+}
