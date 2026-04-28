@@ -1,35 +1,35 @@
 ﻿@page
-@model RubberDuckStore.Pages.RubberDucksModel
+@model HulaCatalog.Pages.HulaModel
 @{
-    ViewData["Title"] = "Rubber Ducks";
+    ViewData["Title"] = "Hula Catalog";
 }
 
 <!-- Main page heading -->
-<h1>Rubber Ducks for Debugging</h1>
+<h1>Hula Catalog</h1>
 
-<!-- Form that submits duck selection via POST method -->
+<!-- Form that submits Hula selection via POST method -->
 <form method="post">
-    <!-- Dropdown list that binds to the SelectedDuckId property and populates options from Model.DuckList -->
-    <select asp-for="SelectedDuckId" asp-items="Model.DuckList" class="form-control">
-        <!-- Default option when no duck is selected -->
-        <option value="">Select a Duck</option>
+    <!-- Dropdown list that binds to the SelectedHulaId property and populates options from Model.HulaList -->
+    <select asp-for="SelectedHulaId" asp-items="Model.HulaList" class="form-control">
+        <!-- Default option when no Hula is selected -->
+        <option value="">Select a Hula</option>
     </select>
-    <!-- Submit button to send the form and show the selected duck details -->
-    <button type="submit" class="btn btn-primary mt-2">Show Duck</button>
+    <!-- Submit button to send the form and show the selected Hula details -->
+    <button type="submit" class="btn btn-primary mt-2">Show Hula</button>
 </form>
 
-<!-- Conditional section that only displays when a duck is selected -->
-@if (Model.SelectedDuck != null)
+<!-- Conditional section that only displays when a Hula is selected -->
+@if (Model.SelectedHula != null)
 {
-    <!-- Container for duck details with top margin spacing -->
+    <!-- Container for Hula details with top margin spacing -->
     <div class="mt-4">
-        <!-- Display the selected duck's name as a heading -->
-        <h2>@Model.SelectedDuck.Name</h2>
-        <!-- Display the duck's description -->
-        <p>@Model.SelectedDuck.Description</p>
+        <!-- Display the selected Hula's name as a heading -->
+        <h2>@Model.SelectedHula.Name</h2>
+        <!-- Display the Hula's description -->
+        <p>@Model.SelectedHula.Description</p>
         <!-- Display formatted price with 2 decimal places -->
-        <p>Price: $@Model.SelectedDuck.Price.ToString("F2")</p>
-        <!-- Display the duck's image with a maximum width and alt text for accessibility -->
-        <img src="/images/@Model.SelectedDuck.ImageFileName" alt="@Model.SelectedDuck.Name" style="max-width: 300px;" />
+        <p>Price: $@Model.SelectedHula.Price.ToString("F2")</p>
+        <!-- Display the Hula's image with a maximum width and alt text for accessibility -->
+        <img src="/images/@Model.SelectedHula.ImageFileName" alt="@Model.SelectedHula.Name" style="max-width: 300px;" />
     </div>
 }

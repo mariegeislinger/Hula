@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HulaCatalog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a144257da1c951a6b7d2162ade4fdaf2d8038c25")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83fed24e3dfc48828001c14f5a253d9b6d97ba62")]
 [assembly: System.Reflection.AssemblyProductAttribute("HulaCatalog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HulaCatalog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
