@@ -1,35 +1,38 @@
 ﻿@page
 @model HulaCatalog.Pages.HulaModel
+
 @{
     ViewData["Title"] = "Hula Catalog";
 }
 
-<!-- Main page heading -->
 <h1>Hula Catalog</h1>
 
-<!-- Form that submits Hula selection via POST method -->
 <form method="post">
-    <!-- Dropdown list that binds to the SelectedHulaId property and populates options from Model.HulaList -->
-    <select asp-for="SelectedHulaId" asp-items="Model.HulaList" class="form-control">
-        <!-- Default option when no Hula is selected -->
-        <option value="">Select a Hula</option>
+    <select asp-for="SelectedHulaId"
+            asp-items="Model.HulaList"
+            class="form-control">
+        <option value="" disabled selected>Select a Hula</option>
     </select>
-    <!-- Submit button to send the form and show the selected Hula details -->
-    <button type="submit" class="btn btn-primary mt-2">Show Hula</button>
+
+    <button type="submit" class="btn btn-primary mt-2">
+        Show Hula
+    </button>
 </form>
 
-<!-- Conditional section that only displays when a Hula is selected -->
 @if (Model.SelectedHula != null)
 {
-    <!-- Container for Hula details with top margin spacing -->
     <div class="mt-4">
-        <!-- Display the selected Hula's name as a heading -->
         <h2>@Model.SelectedHula.Name</h2>
-        <!-- Display the Hula's description -->
+
         <p>@Model.SelectedHula.Description</p>
-        <!-- Display formatted price with 2 decimal places -->
-        <p>Price: $@Model.SelectedHula.Price.ToString("F2")</p>
-        <!-- Display the Hula's image with a maximum width and alt text for accessibility -->
-        <img src="/images/@Model.SelectedHula.ImageFileName" alt="@Model.SelectedHula.Name" style="max-width: 300px;" />
+
+        <p>
+            <strong>Price:</strong>
+            $@Model.SelectedHula.Price.ToString("F2")
+        </p>
+
+        <img src="/images/@Model.SelectedHula.ImageFileName"
+             alt="@Model.SelectedHula.Name"
+             style="max-width: 300px;" />
     </div>
 }
