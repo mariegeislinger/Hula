@@ -18,27 +18,18 @@ namespace HulaCatalog.Pages
             new Hula
             {
                 Id = 1,
-                Name = "Classic Hula",
-                Description = "A traditional hula hoop for everyday spinning.",
-                Price = 19.99m,
-                ImageFileName = "classic-hula.jpg"
+                Name = "HeneHene ko Aka",
+                Description = "Joride on a trolley",
+                ImageFileName = "Henehene.jpg"
             },
             new Hula
             {
                 Id = 2,
-                Name = "Weighted Hula",
-                Description = "Heavier hoop for fitness and core strength.",
-                Price = 29.99m,
-                ImageFileName = "weighted-hula.jpg"
+                Name = "E Ho Mai",
+                Description = "Oli to our ancestor to grant us wisdom ",
+                ImageFileName = "Ehomai.jpg"
             },
-            new Hula
-            {
-                Id = 3,
-                Name = "LED Hula",
-                Description = "Light-up hula hoop for nighttime fun.",
-                Price = 39.99m,
-                ImageFileName = "led-hula.jpg"
-            }
+    
         };
 
         public void OnGet()
