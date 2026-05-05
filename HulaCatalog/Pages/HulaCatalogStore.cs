@@ -1,19 +1,12 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel.DataAnnotations;
 
 namespace HulaCatalog.Pages
 {
-    public class HulaModel : PageModel
+    // Shared in-memory store: Catalog list + one performance set list
+    public static class HulaCatalogStore
     {
-        [BindProperty]
-        public int? SelectedHulaId { get; set; }
-
-        public SelectList? HulaList { get; set; }
-
-        public HulaSong? SelectedHula { get; set; }
-
-        private static readonly List<HulaSong> Hulas = new()
+        // Single source of truth for your catalog
+        public static List<HulaSong> HulaList { get; } = new()
         {
             new HulaSong
             {
@@ -53,35 +46,36 @@ namespace HulaCatalog.Pages
             }
         };
 
-        public void OnGet()
-        {
-            LoadHulaList();
-        }
+        // The performance set list stores IDs from HulaList
+        public static List<int> PerformanceSetListIds { get; } = new();
 
-        public void OnPost()
+        public static int NextHulaId()
         {
-            LoadHulaList();
-
-            if (SelectedHulaId.HasValue)
-            {
-                SelectedHula = Hulas
-                    .FirstOrDefault(h => h.Id == SelectedHulaId.Value);
-            }
-        }
-
-        private void LoadHulaList()
-        {
-            HulaList = new SelectList(Hulas, "Id", "Title");
+            return HulaList.Count == 0 ? 1 : HulaList.Max(h => h.Id) + 1;
         }
     }
 
+    // Your catalog item model
     public class HulaSong
     {
         public int Id { get; set; }
+
         public string? Title { get; set; }
         public string? TitleTranslation { get; set; }
         public string? Type { get; set; }
         public string? HulaStyle { get; set; }
         public string? Description { get; set; }
+    }
+
+    // Input model for adding new catalog items (keeps binding/validation clean)
+    public class NewHulaInput
+    {
+        [Required(ErrorMessage = "Title is required.")]
+        public string Title { get; set; } = string.Empty;
+
+        public string TitleTranslation { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty;
+        public string HulaStyle { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
     }
 }
