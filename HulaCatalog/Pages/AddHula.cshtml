@@ -1,0 +1,36 @@
+@page
+@model HulaCatalog.Pages.AddHulaModel
+@{
+    ViewData["Title"] = "Add Hula";
+}
+
+<h1>Add New Hula</h1>
+
+<form method="post">
+    <div class="mb-2">
+        <label class="form-label">Title *</label>
+        <input asp-for="NewHula.Title" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">Title Translation</label>
+        <input asp-for="NewHula.TitleTranslation" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">Type</label>
+        <input asp-for="NewHula.Type" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">Hula Style</label>
+        <input asp-for="NewHula.HulaStyle" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea asp-for="NewHula.Description" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Hula</button>
+</form>

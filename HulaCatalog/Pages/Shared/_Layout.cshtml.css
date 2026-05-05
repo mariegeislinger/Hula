@@ -41,7 +41,6 @@ a:hover {
   border-color: #cc1a6a;
 }
 
-/* Nav pills */
 
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
@@ -95,7 +94,6 @@ input.form-control:focus {
   text-align: center;
 }
 
-/* Policy button */
 
 button.accept-policy {
   font-size: 1rem;

@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Main page heading -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Hula Catalog</title>
@@ -11,6 +12,7 @@
 </head>
 <body>
     <header>
+        <!-- Menu Bar -->
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">Hula Catalog</a>
@@ -27,15 +29,20 @@
                         </li>
 
                         <li class="nav-item">
+                            <a class="nav-link" asp-page="/SelectHula">Select Hula</a>
+                        </li>
+
+                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/HulaCatalog">
                                 Hula List
                             </a>
                         </li>
-
                         
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Hula List">HulaList</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/AddHula">Add Hula</a>
                         </li>
+
+
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/Performance">Performance</a>
                         </li>

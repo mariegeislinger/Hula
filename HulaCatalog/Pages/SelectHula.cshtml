@@ -1,0 +1,41 @@
+@page
+@model HulaCatalog.Pages.SelectHulaModel
+@{
+    ViewData["Title"] = "Select Hula";
+}
+
+<h1>Select Hula</h1>
+
+<form method="post">
+    <select asp-for="SelectedHulaId"
+            asp-items="Model.HulaList"
+            class="form-control">
+        <option value="">Select a Hula</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary mt-2">
+        Show Hula
+    </button>
+</form>
+
+@if (Model.SelectedHula != null)
+{
+    <div class="mt-4">
+        <h2>@Model.SelectedHula.Title</h2>
+
+        @if (!string.IsNullOrWhiteSpace(Model.SelectedHula.TitleTranslation))
+        {
+            <p class="text-muted">@Model.SelectedHula.TitleTranslation</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.SelectedHula.Description))
+        {
+            <p>@Model.SelectedHula.Description</p>
+        }
+
+        <p>
+            <strong>Style:</strong> @Model.SelectedHula.HulaStyle<br />
+            <strong>Type:</strong> @Model.SelectedHula.Type
+        </p>
+    </div>
+}

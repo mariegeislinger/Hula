@@ -1,12 +1,17 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace HulaCatalog.Pages
 {
-    // Shared in-memory store: Catalog list + one performance set list
+    /// <summary>
+    /// Shared in-memory store for the Hula application.
+    /// This is the single source of truth for:
+    ///  - The Hula catalog
+    ///  - The Performance set list
+    /// </summary>
     public static class HulaCatalogStore
     {
-        // Single source of truth for your catalog
-        public static List<HulaSong> HulaList { get; } = new()
+        /// <summary>
+        /// Full catalog of Hulas
+        /// </summary>
+        public static List<HulaSong> Hulas { get; } = new()
         {
             new HulaSong
             {
@@ -24,7 +29,7 @@ namespace HulaCatalog.Pages
                 TitleTranslation = "Grant / Bestow",
                 Type = "Mele Hoʻāla",
                 HulaStyle = "Kahiko",
-                Description = "A chant requesting knowledge, inspiration, and permission."
+                Description = "A chant requesting knowledge and inspiration."
             },
             new HulaSong
             {
@@ -34,28 +39,28 @@ namespace HulaCatalog.Pages
                 Type = "Mele",
                 HulaStyle = "ʻAuana",
                 Description = "A mele praising the beauty and rain of Hanalei."
-            },
-            new HulaSong
-            {
-                Id = 4,
-                Title = "Kamaliʻi O Ka Pō",
-                TitleTranslation = "Children of the Night",
-                Type = "Mele",
-                HulaStyle = "ʻAuana",
-                Description = "A gentle mele commonly used for children or beginners."
             }
         };
 
-        // The performance set list stores IDs from HulaList
-        public static List<int> PerformanceSetListIds { get; } = new();
+        /// <summary>
+        /// Selected Hula IDs for the Performance Set List
+        /// </summary>
+        public static List<int> PerformanceSetList { get; } = new();
 
-        public static int NextHulaId()
+        /// <summary>
+        /// Returns the next available Hula ID
+        /// </summary>
+        public static int NextId()
         {
-            return HulaList.Count == 0 ? 1 : HulaList.Max(h => h.Id) + 1;
+            return Hulas.Count == 0
+                ? 1
+                : Hulas.Max(h => h.Id) + 1;
         }
     }
 
-    // Your catalog item model
+    /// <summary>
+    /// Model representing a single Hula in the catalog
+    /// </summary>
     public class HulaSong
     {
         public int Id { get; set; }
@@ -65,17 +70,5 @@ namespace HulaCatalog.Pages
         public string? Type { get; set; }
         public string? HulaStyle { get; set; }
         public string? Description { get; set; }
-    }
-
-    // Input model for adding new catalog items (keeps binding/validation clean)
-    public class NewHulaInput
-    {
-        [Required(ErrorMessage = "Title is required.")]
-        public string Title { get; set; } = string.Empty;
-
-        public string TitleTranslation { get; set; } = string.Empty;
-        public string Type { get; set; } = string.Empty;
-        public string HulaStyle { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
     }
 }

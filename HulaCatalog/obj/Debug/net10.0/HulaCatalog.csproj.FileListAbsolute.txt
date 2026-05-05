@@ -123,5 +123,5 @@
 /workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.pdb
 /workspaces/Hula/HulaCatalog/obj/Debug/net10.0/HulaCatalog.genruntimeconfig.cache
 /workspaces/Hula/HulaCatalog/obj/Debug/net10.0/ref/HulaCatalog.dll
-/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/compressed/yxe2rqq82q-{0}-osqykje86n-osqykje86n.gz
-/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/compressed/iyvisr56xy-{0}-osqykje86n-osqykje86n.gz
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/compressed/yxe2rqq82q-{0}-znsohtqztv-znsohtqztv.gz
+/workspaces/Hula/HulaCatalog/obj/Debug/net10.0/compressed/iyvisr56xy-{0}-znsohtqztv-znsohtqztv.gz

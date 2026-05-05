@@ -42,7 +42,6 @@ a:hover[b-4myslngfmr] {
   border-color: #cc1a6a;
 }
 
-/* Nav pills */
 
 .nav-pills .nav-link.active[b-4myslngfmr],
 .nav-pills .show > .nav-link[b-4myslngfmr] {
@@ -96,7 +95,6 @@ input.form-control:focus[b-4myslngfmr] {
   text-align: center;
 }
 
-/* Policy button */
 
 button.accept-policy[b-4myslngfmr] {
   font-size: 1rem;

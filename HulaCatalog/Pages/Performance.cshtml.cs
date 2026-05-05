@@ -6,15 +6,12 @@ namespace HulaCatalog.Pages
 {
     public class PerformanceModel : PageModel
     {
-        // Dropdown selection (one at a time)
         [BindProperty]
-        public int? SelectedHulaIdToAdd { get; set; }
+        public int? SelectedHulaId { get; set; }
 
-        // Dropdown source
         public SelectList CatalogOptions { get; private set; }
             = new SelectList(Enumerable.Empty<HulaSong>(), "Id", "Title");
 
-        // Selected set list as full objects (always non-null)
         public List<HulaSong> SetList { get; private set; } = new();
 
         public void OnGet()
@@ -24,16 +21,16 @@ namespace HulaCatalog.Pages
 
         public IActionResult OnPostAdd()
         {
-            if (SelectedHulaIdToAdd.HasValue)
+            if (SelectedHulaId.HasValue)
             {
-                var id = SelectedHulaIdToAdd.Value;
+                int id = SelectedHulaId.Value;
 
-                var existsInCatalog = HulaCatalogStore.HulaList.Any(h => h.Id == id);
-                var alreadySelected = HulaCatalogStore.PerformanceSetListIds.Contains(id);
+                bool exists = HulaCatalogStore.Hulas.Any(h => h.Id == id);
+                bool alreadyAdded = HulaCatalogStore.PerformanceSetList.Contains(id);
 
-                if (existsInCatalog && !alreadySelected)
+                if (exists && !alreadyAdded)
                 {
-                    HulaCatalogStore.PerformanceSetListIds.Add(id);
+                    HulaCatalogStore.PerformanceSetList.Add(id);
                 }
             }
 
@@ -42,27 +39,20 @@ namespace HulaCatalog.Pages
 
         public IActionResult OnPostRemove(int id)
         {
-            HulaCatalogStore.PerformanceSetListIds.Remove(id);
-            return RedirectToPage();
-        }
-
-        public IActionResult OnPostClear()
-        {
-            HulaCatalogStore.PerformanceSetListIds.Clear();
+            HulaCatalogStore.PerformanceSetList.Remove(id);
             return RedirectToPage();
         }
 
         private void Load()
         {
             CatalogOptions = new SelectList(
-                HulaCatalogStore.HulaList.OrderBy(h => h.Title),
+                HulaCatalogStore.Hulas.OrderBy(h => h.Title),
                 "Id",
                 "Title"
             );
 
-            SetList = HulaCatalogStore.HulaList
-                .Where(h => HulaCatalogStore.PerformanceSetListIds.Contains(h.Id))
-                .OrderBy(h => HulaCatalogStore.PerformanceSetListIds.IndexOf(h.Id)) // keep selection order
+            SetList = HulaCatalogStore.Hulas
+                .Where(h => HulaCatalogStore.PerformanceSetList.Contains(h.Id))
                 .ToList();
         }
     }
