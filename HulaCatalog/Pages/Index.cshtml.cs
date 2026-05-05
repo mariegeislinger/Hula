@@ -1,13 +1,12 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace HulaMusicCatalog.Pages
+namespace HulaCatalog.Pages
 {
     public class IndexModel : PageModel
     {
         public void OnGet()
         {
-            // Nothing needed
         }
     }
 }

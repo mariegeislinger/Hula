@@ -9,27 +9,48 @@ namespace HulaCatalog.Pages
         [BindProperty]
         public int? SelectedHulaId { get; set; }
 
-        public SelectList HulaList { get; set; }
+        public SelectList? HulaList { get; set; }
 
-        public Hula SelectedHula { get; set; }
+        public HulaSong? SelectedHula { get; set; }
 
-        private static readonly List<Hula> Hulas = new()
+        private static readonly List<HulaSong> Hulas = new()
         {
-            new Hula
+            new HulaSong
             {
                 Id = 1,
-                Name = "HeneHene ko Aka",
-                Description = "Joride on a trolley",
-                ImageFileName = "Henehene.jpg"
+                Title = "Henehene Ko Aka",
+                TitleTranslation = "Playful Laughter of the Shadow",
+                Type = "Mele",
+                HulaStyle = "ʻAuana",
+                Description = "A lighthearted mele often performed with playful movement."
             },
-            new Hula
+            new HulaSong
             {
                 Id = 2,
-                Name = "E Ho Mai",
-                Description = "Oli to our ancestor to grant us wisdom ",
-                ImageFileName = "Ehomai.jpg"
+                Title = "E Ho Mai",
+                TitleTranslation = "Grant / Bestow",
+                Type = "Mele Hoʻāla",
+                HulaStyle = "Kahiko",
+                Description = "A chant requesting knowledge, inspiration, and permission."
             },
-    
+            new HulaSong
+            {
+                Id = 3,
+                Title = "Hanohano Hanalei",
+                TitleTranslation = "Honored and Glorious Hanalei",
+                Type = "Mele",
+                HulaStyle = "ʻAuana",
+                Description = "A mele praising the beauty and rain of Hanalei."
+            },
+            new HulaSong
+            {
+                Id = 4,
+                Title = "Kamaliʻi O Ka Pō",
+                TitleTranslation = "Children of the Night",
+                Type = "Mele",
+                HulaStyle = "ʻAuana",
+                Description = "A gentle mele commonly used for children or beginners."
+            }
         };
 
         public void OnGet()
@@ -50,15 +71,17 @@ namespace HulaCatalog.Pages
 
         private void LoadHulaList()
         {
-            HulaList = new SelectList(Hulas, "Id", "Name");
+            HulaList = new SelectList(Hulas, "Id", "Title");
         }
     }
 
-    public class Hula
+    public class HulaSong
     {
         public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string ImageFileName { get; set; }
+        public string? Title { get; set; }
+        public string? TitleTranslation { get; set; }
+        public string? Type { get; set; }
+        public string? HulaStyle { get; set; }
+        public string? Description { get; set; }
     }
 }

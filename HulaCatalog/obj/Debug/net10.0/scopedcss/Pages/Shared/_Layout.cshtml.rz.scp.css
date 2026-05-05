@@ -1,0 +1,106 @@
+/* Hot Pink + Turquoise Tropical HULA Theme */
+
+body[b-4myslngfmr] {
+  background: linear-gradient(180deg, #fff0f6 0%, #e0fbf8 100%);
+  color: #2b2b2b;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar / branding */
+
+a.navbar-brand[b-4myslngfmr] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-word;
+  font-weight: 700;
+  color: #ff2f92;
+}
+
+/* Links */
+
+a[b-4myslngfmr] {
+  color: #00bfb3;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover[b-4myslngfmr] {
+  color: #ff2f92;
+}
+
+/* Primary buttons */
+
+.btn-primary[b-4myslngfmr] {
+  color: #fff;
+  background-color: #ff2f92;
+  border-color: #e61e7b;
+  box-shadow: 0 6px 12px rgba(255, 47, 146, 0.35);
+}
+
+.btn-primary:hover[b-4myslngfmr] {
+  background-color: #e61e7b;
+  border-color: #cc1a6a;
+}
+
+/* Nav pills */
+
+.nav-pills .nav-link.active[b-4myslngfmr],
+.nav-pills .show > .nav-link[b-4myslngfmr] {
+  color: #fff;
+  background-color: #00bfb3;
+  border-color: #00a69c;
+}
+
+/* Borders */
+
+.border-top[b-4myslngfmr] {
+  border-top: 1px solid #ffd2e7;
+}
+
+.border-bottom[b-4myslngfmr] {
+  border-bottom: 1px solid #ffd2e7;
+}
+
+/* Cards / containers */
+
+.box-shadow[b-4myslngfmr] {
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+/* Form elements */
+
+select.form-control[b-4myslngfmr],
+input.form-control[b-4myslngfmr] {
+  border-radius: 14px;
+  border: 2px solid #b8f1ed;
+}
+
+select.form-control:focus[b-4myslngfmr],
+input.form-control:focus[b-4myslngfmr] {
+  border-color: #00bfb3;
+  box-shadow: 0 0 0 0.2rem rgba(0, 191, 179, 0.25);
+}
+
+/* Footer */
+
+.footer[b-4myslngfmr] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+  background-color: #ffe3f0;
+  color: #6a1b4d;
+  text-align: center;
+}
+
+/* Policy button */
+
+button.accept-policy[b-4myslngfmr] {
+  font-size: 1rem;
+  line-height: inherit;
+  border-radius: 999px;
+  background-color: #00bfb3;
+  color: #fff;
+}
